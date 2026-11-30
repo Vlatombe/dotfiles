@@ -211,49 +211,11 @@ function login_ecr() {
   aws ecr get-login-password | ${=toolcmd} login --username AWS --password-stdin $(aws sts get-caller-identity --query Account --output text).dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com
 }
 
+# Wrapper around scripts/clone-repo that cds into the cloned repository
 function clone() {
-  projectsHome=~/projects/github.com
-  orgs=(calculi-corp cloudbees-io cloudbees jenkinsci)
-
-  if [ "$#" -ne 1 ]; then
-      echo "Clones a given github repository to $projectsHome/ORG/REPO"
-      echo "Usage: clone [ORG/]<REPO> or clone <URL>"
-      return 0
-  fi
-  if [[ $1 =~ 'https://github.com/([^;]+)/([^;]+)' || $1 =~ '([^;]+)/([^;]+)' ]]; then
-      org=$match[1]
-      repo=${match[2]%".git"} # Remove .git suffix if it exists
-  else
-      repo=$1
-      for org in "${orgs[@]}"; do
-          echo "Trying $org org"
-          if clone $org/$repo; then
-              return 0
-          fi
-      done
-      return 0
-  fi
-
-  if ! [ -d "$projectsHome/$org/$repo" ]; then
-      gh repo clone $org/$repo "$projectsHome/$org/$repo" -- --recurse-submodules
-  else
-      echo "$projectsHome/$org/$repo already exists; pulling"
-      (cd "$projectsHome/$org/$repo"; git pull)
-  fi
-  if ! [ -d "$projectsHome/$org/$repo" ]; then
-    return 1
-  else
-    cd "$projectsHome/$org/$repo"
-  fi
-  [ "$(gh repo set-default --view)" != "$org/$repo" ] && gh repo set-default $org/$repo
-  [ -f .gitmodules ] && git submodule update --init
-  # allow_forking reflects the effective policy (org setting + repo setting)
-  if [ "$(gh api "repos/$org/$repo" --jq '.allow_forking' 2>/dev/null)" = "true" ]; then
-    gh repo fork --remote --clone
-  else
-    echo "Forking is disabled for $org/$repo; skipping fork"
-  fi
-  spotless_git_setup
+  local dir
+  dir="$(clone-repo "$@")" || return 1
+  [ -n "$dir" ] && cd "$dir"
 }
 
 function link_war_trad() {
