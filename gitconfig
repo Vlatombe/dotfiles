@@ -97,19 +97,14 @@
 	# te2 RESULT: without slash: zero=A one=B two=C
 	l = log --stat -C
 	ll = log --stat -C -3
-	servehere = daemon --verbose --informative-errors --reuseaddr --export-all --base-path=. --enable=receive-pack
 	purgeme = !git clean -fd && git reset --hard
 	prunenow = gc --prune=now
 	ri = rebase --interactive --autosquash
 	lol = log --pretty=oneline --graph --decorate --abbrev-commit
 	lola = log --pretty=oneline --graph --decorate --abbrev-commit --all
-	blg = log --graph --decorate --all --abbrev-commit --pretty=oneline
-	slog = log --graph --simplify-by-decoration --all --abbrev-commit --pretty=oneline
-	lgso = log --graph --date=short --pretty=format:'%C(yellow)%h%Creset %cn%x09%cd %s%C(green bold)%d'
+	slog = log --pretty=oneline --graph --simplify-by-decoration --all --abbrev-commit
 	ro = !git fetch origin && git reset --hard origin/master
 	shorten = "!sh -c 'curl -i http://git.io -F url=$1' -"
-	pushnotes = !sh -c 'git push $1 refs/notes/*' -
-	fetchnotes = !sh -c 'git fetch $1 refs/notes/*:refs/notes/*' -
 	showignored = clean -ndX
 	showignored2 = ls-files --others --ignored --exclude-standard
 	showuntracked = ls-files --others --exclude-standard
@@ -126,15 +121,8 @@
 	configpushnothing = config push.default nothing
 	configpushtracking = config push.default matching
 	configpushcurrent = config push.default current
-	cleanup = "!git branch --merged | grep  -v '\\*\\|master\\|develop\\|main' | xargs -n 1 git branch -d"
-
-	# Other alias ideas that don't quite work yet
-	#testnewrepodoesntwork1 = !echo git init $1 && echo cd $1
-	#testnewrepodoesntwork2 = !sh -c 'git init $1; echo hi' -
-	#testnewrepodoesntwork3 = "!f() { git init $1}; f"
+	cleanup = "!git branch --merged | grep  -v '\\*\\|master\\|develop\\|main' | cut -c2- | xargs -n 1 git branch -d"
 	nr = "!sh -c 'git init $0'"
-	echoparam1 = "!sh -c 'echo $0'"
-	#testshfunction = "!function gitme() { git init $1; cd $1; }; gitme"
 
 	fixup = "!sh -c 'git commit -m \"fixup! $(git log -1 --format='\\''%s'\\'' $@)\"' -"
 	squash = "!sh -c 'git commit -m \"squash! $(git log -1 --format='\\''%s'\\'' $@)\"' -"
@@ -196,23 +184,12 @@
     # Automatically set up pull to be --rebase
     #autosetuprebase = always
 
-[url "git://github.com/"]
-	insteadOf = "ghg://"
-	pushInsteadOf = "ghg://"
-	# Example: git clone ghg://ntschutta/emacs
-[url "git://github.com/vlatombe/"]
-    insteadOf = "ghgm://"
-    pushInsteadOf = "ghgm://"
-    # Example: git clone ghgm://hellogitworld
-[url "git@github.com:"]
-	insteadOf = https://github.com/
-	pushInsteadOf = "ghs://"
-[url "git@github.com:vlatombe/"]
-	insteadOf = "ghsm://"
-	pushInsteadOf = "ghsm://"
 [url "https://github.com/"]
 	insteadOf = "git@github.com:"
 	pushInsteadOf = "git@github.com:"
+[url "https://github.com/"]
+	insteadOf = "ssh://git@github.com/"
+	pushInsteadOf = "ssh://git@github.com/"
 [url "https://github.com/"]
 	insteadOf = "ghh://"
 	pushInsteadOf = "ghh://"
@@ -229,7 +206,6 @@
 	private = yes
 	browse = yes
 [credential]
-  # helper = cache --timeout=300
 	helper = osxkeychain
 [filter "media"]
 	required = true
@@ -237,7 +213,7 @@
 	smudge = git media smudge %f
 
 [gh]
-protocol = https
+	protocol = https
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
@@ -246,11 +222,6 @@ protocol = https
 [difftool "sourcetree"]
 	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
 	path = 
-[mergetool "p4mergetool"]
-	cmd = /Applications/p4merge.app/Contents/Resources/launchp4merge $PWD/$BASE $PWD/$REMOTE $PWD/$LOCAL $PWD/$MERGED
-	trustExitCode = false
-[difftool "p4mergetool"]
-	cmd = /Applications/p4merge.app/Contents/Resources/launchp4merge $LOCAL $REMOTE
 [mergetool "bc3"]
 	trustExitCode = true
 [merge "git-hires-merge"]
@@ -270,15 +241,23 @@ protocol = https
 	defaultBranch = main
 [submodule]
 	recurse = yes
-[maintenance]
-	repo = /Users/vlatombe/projects/github.com/jenkinsci/maven-hpi-plugin
-	repo = /Users/vlatombe/projects/github.com/jenkinsci/jenkins
-	repo = /Users/vlatombe/projects/github.com/cloudbees/unified-release
-	repo = /Users/vlatombe/projects/github.com/jenkinsci/jenkins-test-harness
-	repo = /Users/vlatombe/projects/github.com/cloudbees/cloudbees-replication
 
 [gitbutler]
 	utmostDiscretion = 1
 	signCommits = true
 [http]
 	sslBackend = openssl
+[safe]
+	directory = /Users/vlatombe/projects/github.com/calculi-corp/api-gateway
+	directory = /Users/vlatombe/projects/github.com/calculi-corp/fmsync-api
+	directory = /Users/vlatombe/projects/github.com/calculi-corp/auth-service
+	directory = /Users/vlatombe/projects/github.com/calculi-corp/grpc-client
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
+	directory = /tmp/gbc/t
