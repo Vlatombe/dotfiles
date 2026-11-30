@@ -13,3 +13,6 @@ target/
 .java-version
 *.hostname.yaml
 .claude/settings.local.json
+
+**/.claude
+**/.claude/settings.local.json
