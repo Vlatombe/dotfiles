@@ -187,10 +187,8 @@
 [url "https://github.com/"]
 	insteadOf = "git@github.com:"
 	pushInsteadOf = "git@github.com:"
-[url "https://github.com/"]
 	insteadOf = "ssh://git@github.com/"
 	pushInsteadOf = "ssh://git@github.com/"
-[url "https://github.com/"]
 	insteadOf = "ghh://"
 	pushInsteadOf = "ghh://"
 [url "https://github.com/vlatombe/"]
@@ -252,12 +250,4 @@
 	directory = /Users/vlatombe/projects/github.com/calculi-corp/fmsync-api
 	directory = /Users/vlatombe/projects/github.com/calculi-corp/auth-service
 	directory = /Users/vlatombe/projects/github.com/calculi-corp/grpc-client
-	directory = /tmp/gbc/t
-	directory = /tmp/gbc/t
-	directory = /tmp/gbc/t
-	directory = /tmp/gbc/t
-	directory = /tmp/gbc/t
-	directory = /tmp/gbc/t
-	directory = /tmp/gbc/t
-	directory = /tmp/gbc/t
 	directory = /tmp/gbc/t
