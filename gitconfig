@@ -191,6 +191,8 @@
 	pushInsteadOf = "ssh://git@github.com/"
 	insteadOf = "ghh://"
 	pushInsteadOf = "ghh://"
+	insteadOf = "git://github.com/"
+	pushInsteadOf = "git://github.com/"
 [url "https://github.com/vlatombe/"]
 	insteadOf = "ghhm://"
 	pushInsteadOf = "ghhm://"
