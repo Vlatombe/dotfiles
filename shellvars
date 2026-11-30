@@ -33,4 +33,13 @@ export GROOVY_HOME=/usr/local/opt/groovy/libexec
 export HELM_S3_REGION=us-east-1
 export AWS_REGION=us-east-1
 export USE_GKE_GCLOUD_AUTH_PLUGIN=true
-export GOPRIVATE=*
+export GOPROXY=https://proxy.artifacts.cloudbees.com/repository/go-proxy/
+export GOPRIVATE=github.com/calculi-corp,github.com/cloudbees
+
+# Honey Factory
+export HONEY_FACTORY_WORKDIR="$HOME/honey-factory"
+export JIRA_TICKETS_WORKDIR="$HOME/honey-factory/jira-tickets-workspaces"
+export LOCAL_TILT_DEPLOYMENT="$HOME/projects/github.com"
+export JIRA_API_BASE_URL="https://cloudbees.atlassian.net"
+
+export GOPROXY="https://go-proxy.cloudbees.com/repository/go-proxy,direct"
