@@ -40,4 +40,8 @@ PATH="$HOME/.rbenv/bin:$PATH"
 
 PATH="$HOME/.local/bin:$PATH"
 
+PATH="$HOME/projects/github.com/cloudbees/docker-sbx-kits:$PATH"
+
+PATH="$HOME/projects/github.com/cloudbees/honey-factory/bin:$PATH"
+
 export PATH
