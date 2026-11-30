@@ -247,7 +247,12 @@ function clone() {
   fi
   [ "$(gh repo set-default --view)" != "$org/$repo" ] && gh repo set-default $org/$repo
   [ -f .gitmodules ] && git submodule update --init
-  gh repo fork --remote --clone
+  # allow_forking reflects the effective policy (org setting + repo setting)
+  if [ "$(gh api "repos/$org/$repo" --jq '.allow_forking' 2>/dev/null)" = "true" ]; then
+    gh repo fork --remote --clone
+  else
+    echo "Forking is disabled for $org/$repo; skipping fork"
+  fi
   spotless_git_setup
 }
 
